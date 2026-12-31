@@ -1,0 +1,26 @@
+# Render Blueprint for OPSPILOT FastAPI Backend (Free Tier)
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: opspilot-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SEED_DEMO_DATA
+        value: "false"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false # Paste your free Neon/Supabase PostgreSQL URL (postgresql+psycopg://...)
+      - key: CORS_ORIGINS
+        sync: false # Paste your Vercel frontend URL, e.g. https://opspilot.vercel.app

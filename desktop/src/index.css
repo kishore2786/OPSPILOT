@@ -42,91 +42,93 @@ body,
   color: var(--text-primary);
 }
 
-.surface-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-}
+@layer components {
+  .surface-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+  }
 
-.surface-elevated {
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-}
+  .surface-elevated {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+  }
 
-.glass-panel {
-  background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--border-subtle);
-}
+  .glass-panel {
+    background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border-subtle);
+  }
 
-.input-field {
-  width: 100%;
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-  border-radius: 0.625rem;
-  padding: 0.55rem 0.78rem;
-  font-size: 0.875rem;
-  outline: none;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
-}
+  .input-field {
+    width: 100%;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    border-radius: 0.625rem;
+    padding: 0.55rem 0.78rem;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
 
-.input-field:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
 
-.input-field::placeholder {
-  color: var(--text-muted);
-}
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
-  color: #ffffff;
-  font-weight: 500;
-  font-size: 0.875rem;
-  padding: 0.55rem 0.95rem;
-  border-radius: 0.625rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  cursor: pointer;
-  transition: transform 100ms ease, filter 120ms ease, opacity 120ms ease;
-}
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    transition: transform 100ms ease, filter 120ms ease, opacity 120ms ease;
+  }
 
-.btn-primary:hover:not(:disabled) {
-  filter: brightness(1.08);
-}
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
 
-.btn-primary:active:not(:disabled) {
-  transform: translateY(1px);
-}
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+  }
 
-.btn-primary:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
+  .btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  background-color: var(--bg-elevated);
-  color: var(--text-primary);
-  font-weight: 500;
-  font-size: 0.875rem;
-  padding: 0.52rem 0.9rem;
-  border-radius: 0.625rem;
-  border: 1px solid var(--border-subtle);
-  cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease;
-}
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.52rem 0.9rem;
+    border-radius: 0.625rem;
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
 
-.btn-secondary:hover:not(:disabled) {
-  background-color: var(--bg-hover);
-  border-color: var(--border-strong);
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+  }
 }
 
 .tabular-nums {

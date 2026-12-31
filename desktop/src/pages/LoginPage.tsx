@@ -199,14 +199,14 @@ export function LoginPage() {
                   Work Email
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="input-field pl-9"
+                    className="input-field pl-10"
                     autoComplete="username"
                   />
                 </div>
@@ -229,14 +229,14 @@ export function LoginPage() {
                   </button>
                 </div>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type={showPw ? "text" : "password"}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter password"
-                    className="input-field pl-9 pr-10"
+                    className="input-field pl-10 pr-10"
                     autoComplete="current-password"
                   />
                   <button
@@ -296,12 +296,12 @@ export function LoginPage() {
                   Reset Token
                 </label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <KeyRound className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     required
                     value={resetToken}
                     onChange={(e) => setResetToken(e.target.value)}
-                    className="input-field pl-9"
+                    className="input-field pl-10"
                   />
                 </div>
               </div>
