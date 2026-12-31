@@ -1,4 +1,4 @@
-"""SQLAlchemy engine, session factory, and declarative base."""
+""""SQLAlchemy engine, session factory, and declarative base."""
 from __future__ import annotations
 
 from typing import Generator
@@ -15,6 +15,16 @@ class Base(DeclarativeBase):
 
 
 def _build_engine(database_url: str) -> Engine:
+    # Render commonly supplies postgres:// or postgresql:// URLs. SQLAlchemy
+    # otherwise defaults those URLs to psycopg2, while this project installs
+    # psycopg v3. Normalize the URL to the installed driver explicitly.
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql+psycopg://" + database_url[len("postgres://"):]
+    elif database_url.startswith("postgresql://"):
+        database_url = "postgresql+psycopg://" + database_url[len("postgresql://"):]
+    elif database_url.startswith("postgresql+psycopg2://"):
+        database_url = "postgresql+psycopg://" + database_url[len("postgresql+psycopg2://"):]
+
     connect_args = {}
     engine_kwargs = {"future": True, "pool_pre_ping": True}
     if database_url.startswith("sqlite"):
