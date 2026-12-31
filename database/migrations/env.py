@@ -24,6 +24,16 @@ if config.config_file_name is not None:
 
 settings = get_settings()
 db_url = os.getenv("DATABASE_URL") or settings.database_url
+
+# SQLAlchemy defaults PostgreSQL URLs to psycopg2. This project installs
+# psycopg v3, so force the explicit psycopg driver for Alembic as well.
+if db_url.startswith("postgres://"):
+    db_url = "postgresql+psycopg://" + db_url[len("postgres://"):]
+elif db_url.startswith("postgresql://"):
+    db_url = "postgresql+psycopg://" + db_url[len("postgresql://"):]
+elif db_url.startswith("postgresql+psycopg2://"):
+    db_url = "postgresql+psycopg://" + db_url[len("postgresql+psycopg2://"):]
+
 config.set_main_option("sqlalchemy.url", db_url)
 
 target_metadata = Base.metadata
